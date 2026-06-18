@@ -10,10 +10,15 @@ def myfactorial(num):
 
 
 def main():
-    user_input = int(input("Введите положительное целое число: "))
-    factorial = myfactorial(user_input)
+    user_input = input("Введите целое положительное число: ")
+    try:
+        number = int(user_input)
+        factorial = myfactorial(number)
 
-    print(f"Факториал {user_input} равен: {factorial}")
+        print(f"Факториал {user_input} равен: {factorial}")
+    except ValueError:
+        print("Вы не ввели целое положительное число")
+
 
 
 if __name__ == "__main__":
