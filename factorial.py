@@ -10,7 +10,10 @@ def myfactorial(num):
 
 
 def main():
-    user_input = input("Введите положительное целое число: ")
+    user_input = int(input("Введите положительное целое число: "))
+    factorial = myfactorial(user_input)
+
+    print(f"Факториал {user_input} равен: {factorial}")
 
 
 if __name__ == "__main__":
