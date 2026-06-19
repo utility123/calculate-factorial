@@ -17,14 +17,13 @@ def main():
 
     try:
         number = int(user_input)
-        if number < 0:
-            raise ValueError(err_msg)
+        if number <= 0:
+            raise ValueError
         fact_result = factorial(number)
 
         print(f"Факториал {number} равен: {fact_result}")
     except ValueError:
         print(err_msg)
-
 
 
 if __name__ == "__main__":
