@@ -13,15 +13,17 @@ def myfactorial(num):
 
 def main():
     user_input = input("Введите целое положительное число: ")
+    err_msg = "Вы не ввели целое положительное число"
+
     try:
         number = int(user_input)
         if number < 0:
-            raise ValueError("Вы не ввели целое положительное число")
+            raise ValueError(err_msg)
         fact_result = factorial(number)
 
         print(f"Факториал {number} равен: {fact_result}")
     except ValueError:
-        print("Вы не ввели целое положительное число")
+        print(err_msg)
 
 
 
