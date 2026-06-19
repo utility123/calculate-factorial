@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+from math import factorial
+
 
 def myfactorial(num):
     fact = 1
@@ -15,9 +17,9 @@ def main():
         number = int(user_input)
         if number < 0:
             raise ValueError("Вы не ввели целое положительное число")
-        factorial = myfactorial(number)
+        fact_result = factorial(number)
 
-        print(f"Факториал {user_input} равен: {factorial}")
+        print(f"Факториал {number} равен: {fact_result}")
     except ValueError:
         print("Вы не ввели целое положительное число")
 
