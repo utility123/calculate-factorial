@@ -40,6 +40,15 @@ def ask_for_number(prompt: str, conditions: list | None) -> int:
 
 
 def check_input_range(number: int, input_range: tuple[int, int]) -> tuple[bool, str]:
+    """
+    Проверяет, находится ли число `number` в заданном диапазоне `input_range` (включительно)
+
+    Args:
+        `number`: число для проверки
+        `input_range`: диапазон для проверки
+    Returns:
+        Кортеж, содержащий результат проверки и описание правила
+    """
     rule_description = f"Число должно быть в диапазоне {input_range[0]} - {input_range[1]}"
     if not input_range[0] <= number <= input_range[1]:
         return False, rule_description
@@ -48,6 +57,15 @@ def check_input_range(number: int, input_range: tuple[int, int]) -> tuple[bool, 
 
 
 def check_number_conditions(number: int, conditions: list) -> bool:
+    """
+    Проверяет число на соответствие списку заданных условий
+
+    Args:
+        `number`: число для проверки
+        `conditions`: список функций, которые будут проверять число
+    Returns:
+        `all_passed`: были ли пройдены все проверки
+    """
     all_passed = True
     print("Проверка условий:")
     for condition in conditions:
