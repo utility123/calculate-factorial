@@ -11,19 +11,23 @@ def myfactorial(num):
     return fact
 
 
+def ask_for_number(prompt):
+    while True:
+        try:
+            number = int(input(prompt))
+            if number <= 0:
+                raise ValueError
+
+        except ValueError:
+            print("Вы не ввели целое положительное число")
+            continue
+
+        return number
+
 def main():
-    user_input = input("Введите целое положительное число: ")
-    err_msg = "Вы не ввели целое положительное число"
-
-    try:
-        number = int(user_input)
-        if number <= 0:
-            raise ValueError
-        fact_result = factorial(number)
-
-        print(f"Факториал {number} равен: {fact_result}")
-    except ValueError:
-        print(err_msg)
+    number = ask_for_number("Введите целое положительное число: ")
+    fact_result = factorial(number)
+    print(f"Факториал {number} равен: {fact_result}")
 
 
 if __name__ == "__main__":
