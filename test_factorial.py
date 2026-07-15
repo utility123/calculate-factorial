@@ -1,6 +1,6 @@
 import unittest
 
-from factorial import check_input_range, ask_for_number
+from factorial import check_input_range, ask_for_number, check_number_conditions
 from unittest.mock import patch
 
 class TestCheckInputRange(unittest.TestCase):
@@ -26,7 +26,27 @@ class TestAskForNumber(unittest.TestCase):
         self.assertEqual(result, 5)
 
     @patch('builtins.input', side_effect=['-5', '5'])
-    def test_invalid_and_valid_input(self, mock_input):
+    @patch('builtins.print')
+    def test_invalid_and_valid_input(self, mock_input, mock_print):
         result = ask_for_number("Введите число: ", None)
         self.assertEqual(result, 5)
+
+class TestCheckNumberConditions(unittest.TestCase):
+    @patch('builtins.print')
+    def test_all_conditions_pass(self, mock_print):
+        conditions = [
+            lambda n: (True, "Condition 1 passed"),
+            lambda n: (True, "Condition 2 passed")
+        ]
+        result = check_number_conditions(5, conditions)
+        self.assertTrue(result)
+
+    @patch('builtins.print')
+    def test_one_condition_fail(self, mock_print):
+        conditions = [
+            lambda n: (True, "Condition 1 passed"),
+            lambda n: (False, "Condition 2 passed")
+        ]
+        result = check_number_conditions(5, conditions)
+        self.assertFalse(result)
 
