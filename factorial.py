@@ -24,6 +24,14 @@ def ask_for_number(prompt):
 
         return number
 
+
+def check_input_range(number: int, range: tuple[int, int]) -> bool:
+    if not range[0] <= number <= range[1]:
+        return False
+
+    return True
+
+
 def main():
     try:
         number = ask_for_number("Введите целое положительное число: ")
