@@ -5,7 +5,7 @@ from math import factorial
 FACTORIAL_RANGE = (1, 100)
 
 
-def myfactorial(num):
+def myfactorial(num: int) -> int:
     fact = 1
     for number in range(2, num +1):
         fact *= number
@@ -42,7 +42,7 @@ def check_input_range(number: int, input_range: tuple[int, int]) -> tuple[bool, 
     return True, rule_description
 
 
-def check_number_conditions(number, conditions):
+def check_number_conditions(number: int, conditions: list) -> bool:
     all_passed = True
     print("Проверка условий:")
     for condition in conditions:
@@ -56,7 +56,7 @@ def check_number_conditions(number, conditions):
     return all_passed
 
 
-def main():
+def main() -> None:
     try:
         number = ask_for_number("Введите целое положительное число: ", True)
         fact_result = factorial(number)
