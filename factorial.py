@@ -25,10 +25,12 @@ def ask_for_number(prompt):
         return number
 
 def main():
-    number = ask_for_number("Введите целое положительное число: ")
-    fact_result = factorial(number)
-    print(f"Факториал {number} равен: {fact_result}")
-
+    try:
+        number = ask_for_number("Введите целое положительное число: ")
+        fact_result = factorial(number)
+        print(f"Факториал {number} равен: {fact_result}")
+    except (KeyboardInterrupt, EOFError):
+        print("Программа завершена")
 
 if __name__ == "__main__":
     main()
