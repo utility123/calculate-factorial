@@ -13,19 +13,24 @@ def myfactorial(num: int) -> int:
     return fact
 
 
-def ask_for_number(prompt: str, check_number: bool) -> int:
+def ask_for_number(prompt: str, conditions: list | None) -> int:
+    """
+    Спрашивает ввод числа. При `conditions` проверяет по заданным условиям.
+
+    Args:
+        `prompt`: строка запроса ввода у пользователя
+        `conditions`: список функций, по которому нужно проверить соответствие введенного числа на правильность
+    Returns:
+        `number`: введённое пользователем число
+    """
     while True:
         try:
             number = int(input(prompt))
             if number <= 0:
                 raise ValueError
-            if check_number:
-                conditions = [
-                    lambda n: check_input_range(n, FACTORIAL_RANGE)
-                ]
-                if not check_number_conditions(number, conditions):
-                    print("Условия не соблюдены")
-                    continue
+            if conditions and not check_number_conditions(number, conditions):
+                print("Условия не соблюдены")
+                continue
 
         except ValueError:
             print("Вы не ввели целое положительное число")
@@ -57,8 +62,11 @@ def check_number_conditions(number: int, conditions: list) -> bool:
 
 
 def main() -> None:
+    conditions = [
+        lambda n: check_input_range(n, FACTORIAL_RANGE)
+    ]
     try:
-        number = ask_for_number("Введите целое положительное число: ", True)
+        number = ask_for_number("Введите целое положительное число: ", conditions)
         fact_result = factorial(number)
         print(f"Факториал {number} равен: {fact_result}")
     except (KeyboardInterrupt, EOFError):
