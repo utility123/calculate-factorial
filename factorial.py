@@ -33,7 +33,7 @@ def ask_for_number(prompt: str, conditions: list | None) -> int:
                 continue
 
         except ValueError:
-            print("Вы не ввели целое положительное число")
+            print("Вы не ввели целое положительное число (Ctrl + C для выхода)")
             continue
 
         return number
