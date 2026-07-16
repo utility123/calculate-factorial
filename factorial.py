@@ -4,7 +4,7 @@ from math import factorial
 from functools import cache
 
 
-FACTORIAL_RANGE = (1, 100)
+FACTORIAL_RANGE = (0, 100)
 
 
 def myfactorial(num: int) -> int:
@@ -33,7 +33,7 @@ def ask_for_number(prompt: str, conditions: list | None) -> int:
     while True:
         try:
             number = int(input(prompt))
-            if number <= 0:
+            if number < 0:
                 raise ValueError
             if conditions and not check_number_conditions(number, conditions):
                 print("Условия не соблюдены")
