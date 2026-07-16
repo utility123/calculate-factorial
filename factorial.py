@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 
 from math import factorial
+from functools import cache
+
 
 FACTORIAL_RANGE = (1, 100)
 
@@ -11,6 +13,11 @@ def myfactorial(num: int) -> int:
         fact *= number
 
     return fact
+
+
+@cache
+def get_cached_factorial(n):
+    return factorial(n)
 
 
 def ask_for_number(prompt: str, conditions: list | None) -> int:
@@ -87,7 +94,7 @@ def main() -> None:
     while True:
         try:
             number = ask_for_number("Введите целое положительное число: ", conditions)
-            fact_result = factorial(number)
+            fact_result = get_cached_factorial(number)
             print(f"Факториал {number} равен: {fact_result}\n")
         except (KeyboardInterrupt, EOFError):
             print("Программа завершена")
