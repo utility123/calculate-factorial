@@ -67,7 +67,7 @@ def check_number_conditions(number: int, conditions: list) -> bool:
         `all_passed`: были ли пройдены все проверки
     """
     all_passed = True
-    print("Проверка условий:")
+    print("\nПроверка условий:")
     for condition in conditions:
         is_valid, description = condition(number)
         status = "[+]" if is_valid else "[-]"
@@ -83,12 +83,15 @@ def main() -> None:
     conditions = [
         lambda n: check_input_range(n, FACTORIAL_RANGE)
     ]
-    try:
-        number = ask_for_number("Введите целое положительное число: ", conditions)
-        fact_result = factorial(number)
-        print(f"Факториал {number} равен: {fact_result}")
-    except (KeyboardInterrupt, EOFError):
-        print("Программа завершена")
+    print("Вычисление факториала\n")
+    while True:
+        try:
+            number = ask_for_number("Введите целое положительное число: ", conditions)
+            fact_result = factorial(number)
+            print(f"Факториал {number} равен: {fact_result}\n")
+        except (KeyboardInterrupt, EOFError):
+            print("Программа завершена")
+            break
 
 
 if __name__ == "__main__":
