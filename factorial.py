@@ -7,14 +7,6 @@ from functools import cache
 FACTORIAL_RANGE = (0, 100)
 
 
-def myfactorial(num: int) -> int:
-    fact = 1
-    for number in range(2, num +1):
-        fact *= number
-
-    return fact
-
-
 @cache
 def get_cached_factorial(n):
     return factorial(n)
