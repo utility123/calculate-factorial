@@ -73,7 +73,7 @@ def check_number_conditions(number: int, conditions: list) -> bool:
         print(f"{status} {description}")
         if not is_valid:
             all_passed = False
-        print()
+    print()
 
     return all_passed
 
